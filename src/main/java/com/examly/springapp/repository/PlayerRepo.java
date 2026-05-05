@@ -1,0 +1,12 @@
+package com.examly.springapp.repository;
+
+import com.examly.springapp.entity.Player;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import java.util.List;
+
+@Repository
+public interface PlayerRepo extends JpaRepository<Player, Long> {
+    List<Player> findBySold(boolean sold);
+    List<Player> findByTeamId(Long teamId);
+}
